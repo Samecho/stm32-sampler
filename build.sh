@@ -3,6 +3,9 @@ set -euo pipefail
 mkdir -p out
 cc -std=c11 -Wall -Wextra -Werror -Isrc src/frame.c test/frame_test.c -o out/frame-test
 out/frame-test
+cc -std=c11 -Wall -Wextra -Werror -Isrc src/frame.c test/queue_model.c -o out/queue-model
+out/queue-model > out/queue-model.csv
+python3 -m unittest discover -s test -p 'test_*.py'
 
 build() {
     local name=$1
